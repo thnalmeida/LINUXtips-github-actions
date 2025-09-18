@@ -24,6 +24,17 @@ jobs:
     steps:
       - name: "Checkout do código"
         uses: actions/checkout@v4
+
+      - name: "Setup Node"
+        uses: uses: actions/setup-node@v5
+        with:
+          node-version: ${{env.NODE_VERSION}}
+
+      - name: "Instalar dependências"
+        run: npm ci 
+
+      - name: "Executar testes"
+        run: npm run tests
         
       - name: "Setup Node.js"
         id: setup
